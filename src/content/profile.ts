@@ -23,6 +23,6 @@ export const profile = {
 export const metrics = [
   { value: "60%", label: "smaller filter payloads", detail: "Product listing pages, TMRW storefronts" },
   { value: "3", label: "services, one feature", detail: "Warehouse state across inventory, serviceability and admin" },
-  { value: "1,451", label: "TPS, zero shed", detail: "Ledgerly under hot-row contention" },
+  { value: "1,451", label: "TPS, zero shed", detail: "Ledgerly ledger core, uniform contention" },
   { value: "1920", label: "LeetCode rating", detail: "Knight · 500+ problems solved" },
 ] as const;
