@@ -11,7 +11,9 @@ import {
   RouterProvider,
   createBrowserRouter,
   useLocation,
+  useMatches,
 } from "react-router-dom";
+import { profile } from "./content/profile";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -31,6 +33,23 @@ function ScrollToTop() {
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [pathname, hash]);
+  return null;
+}
+
+/** One canonical URL per route; the catch-all renders Home, so it canonicalises to "/". */
+function Canonical() {
+  const { pathname } = useLocation();
+  const matches = useMatches();
+  const unknown = matches.some((m) => m.params["*"] !== undefined);
+  useEffect(() => {
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "canonical";
+      document.head.append(link);
+    }
+    link.href = profile.site + (unknown ? "/" : pathname.replace(/(.)\/+$/, "$1"));
+  }, [pathname, unknown]);
   return null;
 }
 
@@ -64,6 +83,7 @@ function Layout() {
   return (
     <PaletteContext.Provider value={palette}>
       <ScrollToTop />
+      <Canonical />
       <Nav />
       <main>
         <Outlet />

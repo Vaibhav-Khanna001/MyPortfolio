@@ -78,7 +78,7 @@ Static site. SPA rewrites are already configured:
 - **Netlify** — `public/_redirects`.
 - **GitHub Pages** — needs `base: '/<repo>/'` in `vite.config.ts`, and `createBrowserRouter` must become `createHashRouter` in `src/App.tsx`.
 
-Add `<link rel="canonical" href="https://<your-domain>/" />` to `index.html` once the real domain is live. There is deliberately none until then: a canonical pointing at a domain you do not own tells search engines the page lives elsewhere.
+The site lives at https://vaibhav-khanna-portfolio.onrender.com (`profile.site`). The canonical link is set per route by `Canonical` in `src/App.tsx`, not in `index.html`: the same HTML is served for every route, so a static tag would tell search engines every page is the home page.
 
 ## Not included, deliberately
 

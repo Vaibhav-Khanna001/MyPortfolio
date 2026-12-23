@@ -8,6 +8,8 @@ export const profile = {
   location: "Bangalore, India",
   email: "bt23cse060@iiitn.ac.in",
   phone: "+91 7009181779",
+  /** Canonical origin for search engines. */
+  site: "https://vaibhav-khanna-portfolio.onrender.com",
   links: {
     github: "https://github.com/Vaibhav-Khanna001",
     linkedin: "https://linkedin.com/in/thevaibhavkhanna",
