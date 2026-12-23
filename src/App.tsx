@@ -14,6 +14,7 @@ import {
   useMatches,
 } from "react-router-dom";
 import { profile } from "./content/profile";
+import { flagshipProjects } from "./content/projects";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -36,19 +37,33 @@ function ScrollToTop() {
   return null;
 }
 
-/** One canonical URL per route; the catch-all renders Home, so it canonicalises to "/". */
-function Canonical() {
+const HOME_TITLE = "Vaibhav Khanna — Software Development Engineer";
+const PAGE_NAMES: Record<string, string> = {
+  work: "Work", experience: "Experience", about: "About", contact: "Contact", colophon: "Colophon",
+};
+
+/** Tab title for a path; unknown paths render Home, so they get Home's title. */
+function titleFor(path: string): string {
+  const [first, slug] = path.split("/").filter(Boolean);
+  const name = slug ? flagshipProjects.find((p) => p.slug === slug)?.name : first && PAGE_NAMES[first];
+  return name ? `${name} — ${profile.name}` : HOME_TITLE;
+}
+
+/** Per-route tab title and canonical URL; the catch-all renders Home, so it canonicalises to "/". */
+function PageMeta() {
   const { pathname } = useLocation();
   const matches = useMatches();
   const unknown = matches.some((m) => m.params["*"] !== undefined);
   useEffect(() => {
+    const path = unknown ? "/" : pathname.replace(/(.)\/+$/, "$1");
+    document.title = titleFor(path);
     let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) {
       link = document.createElement("link");
       link.rel = "canonical";
       document.head.append(link);
     }
-    link.href = profile.site + (unknown ? "/" : pathname.replace(/(.)\/+$/, "$1"));
+    link.href = profile.site + path;
   }, [pathname, unknown]);
   return null;
 }
@@ -83,7 +98,7 @@ function Layout() {
   return (
     <PaletteContext.Provider value={palette}>
       <ScrollToTop />
-      <Canonical />
+      <PageMeta />
       <Nav />
       <main>
         <Outlet />
