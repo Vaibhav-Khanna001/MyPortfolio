@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Segmented from "../Segmented";
 import { simulateRace, type RaceMode, type RaceResult } from "./raceModel";
 
 /** Display ms per simulated ms: a ~45 ms race plays over ~4.5 s. */
@@ -73,30 +74,7 @@ export default function BookingRace() {
   return (
     <figure data-figure="queuezero" className="border border-rule bg-card">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule p-5">
-        <fieldset>
-          <legend className="label">Booking flow</legend>
-          <div role="radiogroup" aria-label="Booking flow" className="mt-2.5 flex flex-wrap gap-1.5">
-            {MODES.map((m) => (
-              <label
-                key={m.value}
-                className={`relative cursor-pointer border px-3 py-1.5 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-copper ${
-                  mode === m.value ? "border-ink bg-ink text-paper" : "border-rule text-muted hover:border-ink hover:text-ink"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="booking-flow"
-                  value={m.value}
-                  checked={mode === m.value}
-                  onChange={() => choose(m.value)}
-                  // Transparent but full-size: clicks land on the real radio, and it stays focusable.
-                  className="absolute inset-0 cursor-pointer appearance-none opacity-0"
-                />
-                {m.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <Segmented legend="Booking flow" name="booking-flow" options={MODES} value={mode} onChange={choose} />
         <button
           type="button"
           onClick={run}

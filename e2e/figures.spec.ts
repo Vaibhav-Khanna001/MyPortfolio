@@ -49,3 +49,29 @@ test("race: reduced motion shows the result immediately", async ({ page }) => {
   await page.getByRole("button", { name: "Run" }).click();
   await expect(page.getByRole("status")).toHaveText(CONDITIONAL_RESULT, { timeout: 300 });
 });
+
+test("ledgerly: hot-row shed requests show 478 for serializable-retry", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/work/ledgerly");
+  await page.getByRole("radio", { name: "60% on one hot row" }).check();
+  await page.getByRole("radio", { name: "Shed requests" }).check();
+  await expect(page.getByText("serializable-retry — 478", { exact: true })).toBeVisible();
+  await expect(page.getByText("ordered-row-lock — 0", { exact: true })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("ledgerly: throughput is the default view", async ({ page }) => {
+  await page.goto("/work/ledgerly");
+  await expect(page.getByRole("radio", { name: "Throughput" })).toBeChecked();
+  await expect(page.getByText("ordered-row-lock — 1451 TPS", { exact: true })).toBeVisible();
+});
+
+test("ledgerly: unbalanced posting is refused, balanced is accepted", async ({ page }) => {
+  await page.goto("/work/ledgerly");
+  await page.getByLabel("Amount, line 1").fill("1000");
+  await page.getByRole("button", { name: "Post transaction" }).click();
+  await expect(page.getByRole("status")).toHaveText("Refused: postings sum to +500.00, must sum to 0");
+  await page.getByLabel("Amount, line 1").fill("500");
+  await page.getByRole("button", { name: "Post transaction" }).click();
+  await expect(page.getByRole("status")).toHaveText("Accepted");
+});
