@@ -5,6 +5,7 @@ import { Container, Tag, CodeBlock, Status, Stats } from "../components/ui";
 import { Github } from "../components/BrandIcons";
 import { flagshipProjects } from "../content/projects";
 import { figures } from "../figures/registry";
+import FigureBoundary from "../figures/FigureBoundary";
 
 export default function CaseStudy() {
   const { slug } = useParams();
@@ -103,9 +104,11 @@ export default function CaseStudy() {
               {Figure && (
                 <div className="mt-8">
                   {/* Fixed-height placeholder so the page does not jump when the figure arrives. */}
-                  <Suspense fallback={<div className="h-80 border border-rule bg-card" aria-hidden />}>
-                    <Figure />
-                  </Suspense>
+                  <FigureBoundary>
+                    <Suspense fallback={<div className="h-80 border border-rule bg-card" aria-hidden />}>
+                      <Figure />
+                    </Suspense>
+                  </FigureBoundary>
                 </div>
               )}
 

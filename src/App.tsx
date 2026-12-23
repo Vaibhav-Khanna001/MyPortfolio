@@ -15,6 +15,7 @@ import {
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import RouteError from "./components/RouteError";
 import { PaletteContext } from "./components/usePalette";
 
 // Loaded on first open only, so cmdk never weighs on the first page load.
@@ -84,16 +85,22 @@ const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { path: "/", element: <Home /> },
-      { path: "/work", lazy: page(() => import("./pages/Work")) },
-      { path: "/work/:slug", lazy: page(() => import("./pages/CaseStudy")) },
       {
-        path: "/experience",
-        lazy: page(() => import("./pages/ExperiencePage")),
+        // Pathless: a failing page renders its error inside the nav and footer, not instead of them.
+        errorElement: <RouteError />,
+        children: [
+          { path: "/", element: <Home /> },
+          { path: "/work", lazy: page(() => import("./pages/Work")) },
+          { path: "/work/:slug", lazy: page(() => import("./pages/CaseStudy")) },
+          {
+            path: "/experience",
+            lazy: page(() => import("./pages/ExperiencePage")),
+          },
+          { path: "/about", lazy: page(() => import("./pages/About")) },
+          { path: "/contact", lazy: page(() => import("./pages/Contact")) },
+          { path: "*", element: <Home /> },
+        ],
       },
-      { path: "/about", lazy: page(() => import("./pages/About")) },
-      { path: "/contact", lazy: page(() => import("./pages/Contact")) },
-      { path: "*", element: <Home /> },
     ],
   },
 ]);
