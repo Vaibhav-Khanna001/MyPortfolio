@@ -149,3 +149,8 @@
   .work-grid { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; }
   .work-preview { display: block; }
 }
+
+/* Lifeline figure: each alert wave sweeps out from the hospital. */
+.wave { animation: wave-out 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes wave-out { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wave { animation: none; } }

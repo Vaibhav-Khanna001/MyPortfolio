@@ -3,7 +3,7 @@ import { trackErrors } from "./helpers";
 
 test("each case study loads its own figure", async ({ page }) => {
   const errors = trackErrors(page);
-  for (const slug of ["queuezero", "ledgerly", "pulseboard"]) {
+  for (const slug of ["queuezero", "ledgerly", "pulseboard", "lifeline"]) {
     await page.goto(`/work/${slug}`);
     await expect(page.locator(`[data-figure="${slug}"]`)).toBeAttached();
   }
@@ -146,4 +146,22 @@ test("following a project link starts a view transition", async ({ page }) => {
   await page.getByRole("link", { name: "QueueZero", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "QueueZero" })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { vtCalls: number }).vtCalls)).toBeGreaterThan(0);
+});
+
+test("lifeline: a request ends filled or reports how far it got, and says it is in development", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/work/lifeline");
+  const fig = page.locator('[data-figure="lifeline"]');
+  await expect(fig.locator("figcaption")).toContainText("In development");
+  await page.getByRole("radio", { name: "O−" }).check();
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(fig.getByRole("status")).toContainText(/(Filled in the (3|8|15) km wave|Not filled within 15 km)/);
+});
+
+test("lifeline: waves widen one at a time when motion is allowed", async ({ page }) => {
+  await page.goto("/work/lifeline");
+  await page.getByRole("radio", { name: "AB+" }).check();
+  await page.getByRole("button", { name: "Send request" }).click();
+  const status = page.locator('[data-figure="lifeline"]').getByRole("status");
+  await expect(status).toContainText("Wave 1 · 3 km");
 });
