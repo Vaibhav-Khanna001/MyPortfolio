@@ -142,3 +142,10 @@
 @media (prefers-reduced-motion: reduce) {
   .terrain { transition: none; }
 }
+
+/* /work: a sticky screenshot panel beside the case studies, for wide screens with a fine pointer only. */
+.work-preview { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .work-grid { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; }
+  .work-preview { display: block; }
+}

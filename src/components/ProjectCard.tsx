@@ -6,7 +6,7 @@ import type { Project } from "../content/projects";
 
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article className="group grid gap-6 border-b border-rule py-10 md:grid-cols-[auto_1fr] md:gap-10">
+    <article data-slug={project.slug} className="group grid gap-6 border-b border-rule py-10 md:grid-cols-[auto_1fr] md:gap-10">
       <div className="font-mono text-xs text-faint md:w-12 md:pt-2">{String(index + 1).padStart(2, "0")}</div>
 
       <div>

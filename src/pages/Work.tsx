@@ -1,9 +1,20 @@
+import { useState, type SyntheticEvent } from "react";
 import { PageHeader, Block, Container, Tag } from "../components/ui";
 import ProjectCard from "../components/ProjectCard";
 import { flagshipProjects, secondaryProjects } from "../content/projects";
 import { ArrowUpRight } from "lucide-react";
 
+/** The case study under the pointer or keyboard focus, read off the card's data-slug. */
+const slugFrom = (e: SyntheticEvent) => (e.target as HTMLElement).closest<HTMLElement>("[data-slug]")?.dataset.slug;
+
 export default function Work() {
+  const [active, setActive] = useState(flagshipProjects[0].slug);
+  const shown = flagshipProjects.find((p) => p.slug === active)!;
+  const pick = (e: SyntheticEvent) => {
+    const slug = slugFrom(e);
+    if (slug && slug !== active) setActive(slug);
+  };
+
   return (
     <>
       <PageHeader
@@ -13,10 +24,33 @@ export default function Work() {
       />
 
       <Block label="Case studies" bordered={false}>
-        <div className="-mt-4">
-          {flagshipProjects.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} />
-          ))}
+        <div className="work-grid -mt-4">
+          <div onPointerOver={pick} onFocus={pick}>
+            {flagshipProjects.map((p, i) => (
+              <ProjectCard key={p.slug} project={p} index={i} />
+            ))}
+          </div>
+          {/* Pointer devices only (see .work-grid in index.css); touch keeps the single column. */}
+          <aside data-preview-panel aria-label="Preview" className="work-preview">
+            <div className="sticky top-28 pt-10">
+              <p className="label">{shown.name}</p>
+              {shown.preview ? (
+                <img
+                  key={shown.slug}
+                  src={shown.preview.src}
+                  width={shown.preview.width}
+                  height={shown.preview.height}
+                  alt={shown.preview.alt}
+                  loading="lazy"
+                  className="rise mt-3 h-auto w-full border border-rule shadow-[0_18px_40px_-24px_rgba(26,23,20,0.45)]"
+                />
+              ) : (
+                <p className="mt-3 border border-dashed border-rule p-6 text-sm leading-relaxed text-muted">
+                  No screenshot published for {shown.name}.
+                </p>
+              )}
+            </div>
+          </aside>
         </div>
       </Block>
 

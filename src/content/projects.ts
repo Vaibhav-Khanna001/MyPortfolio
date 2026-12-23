@@ -20,6 +20,8 @@ export type Project = {
   };
   table?: { caption: string; headers: string[]; rows: string[][] };
   links: { github?: string; demo?: string; note?: string };
+  /** Real screenshot (public/work/), shown beside the list on /work for pointer devices. */
+  preview?: { src: string; width: number; height: number; alt: string };
   flagship: true;
 };
 
@@ -93,6 +95,7 @@ export const flagshipProjects: Project[] = [
   },
   {
     slug: "queuezero",
+    preview: { src: "/work/queuezero.webp", width: 960, height: 645, alt: "QueueZero doctor dashboard: today's patients and the week's slot grid" },
     name: "QueueZero",
     tagline: "Clinic appointment booking with no double-bookings",
     thesis:
@@ -163,6 +166,7 @@ CREATE UNIQUE INDEX appointments_one_live_per_slot
   },
   {
     slug: "pulseboard",
+    preview: { src: "/work/pulseboard.webp", width: 960, height: 825, alt: "PulseBoard monitors dashboard: uptime bars for each monitor" },
     name: "PulseBoard",
     tagline: "Self-hosted uptime monitoring and public status pages",
     thesis:
