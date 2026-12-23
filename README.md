@@ -74,7 +74,8 @@ Palette is **Ink & Copper** — warm bone paper (`--color-paper`), warm near-bla
 Static site. SPA rewrites are already configured:
 
 - **Vercel** — `vercel.json`. Build `npm run build`, output `dist`.
-- **Netlify / Render** — `public/_redirects`.
+- **Render** — `render.yaml` (New → Blueprint → this repo). Static site, Node 24, SPA rewrite, long-lived caching for `/assets`. Render does not read `_redirects`.
+- **Netlify** — `public/_redirects`.
 - **GitHub Pages** — needs `base: '/<repo>/'` in `vite.config.ts`, and `createBrowserRouter` must become `createHashRouter` in `src/App.tsx`.
 
 Add `<link rel="canonical" href="https://<your-domain>/" />` to `index.html` once the real domain is live. There is deliberately none until then: a canonical pointing at a domain you do not own tells search engines the page lives elsewhere.
