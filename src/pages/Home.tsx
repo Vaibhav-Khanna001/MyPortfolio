@@ -79,20 +79,20 @@ export default function Home() {
 
       <Block
         label="Selected work"
-        title="Three systems worth reading about"
-        lede="Each has a case study covering the problem, the decisions and how it is tested."
+        title="Three systems you can explore"
+        lede="Each includes an interactive figure of its core problem, so you can see the engineering at work instead of reading about it."
       >
         <ul className="grid gap-px border border-rule bg-rule md:grid-cols-3">
           {selected.map((p) => (
             <li key={p.slug}>
-              <Link viewTransition to={`/work/${p.slug}`} className="flex h-full flex-col bg-card p-6 transition-colors hover:bg-paper-2/50">
+              <Link viewTransition to={`/work/${p.slug}`} className="group flex h-full flex-col bg-card p-6 transition-colors hover:bg-paper-2/50">
                 <h3 className="text-xl" style={{ viewTransitionName: `project-${p.slug}` }}>
                   {p.name}
                 </h3>
                 <p className="mt-1 text-xs text-copper">{p.tagline}</p>
                 <p className="mt-4 flex-1 text-pretty text-sm leading-relaxed text-muted">{p.thesis}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-ink">
-                  Read <ArrowRight className="size-3.5" aria-hidden />
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors group-hover:text-copper">
+                  Explore project <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
               </Link>
             </li>

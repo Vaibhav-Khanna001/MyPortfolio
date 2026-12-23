@@ -34,7 +34,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             to={`/work/${project.slug}`}
             className="border-b border-ink pb-0.5 font-medium text-ink transition-colors hover:border-copper hover:text-copper"
           >
-            Case study
+            Explore project
           </Link>
           {project.links.demo && (
             <a

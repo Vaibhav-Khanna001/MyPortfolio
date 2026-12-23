@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, useId, type ReactNode } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ExternalLink, Lock } from "lucide-react";
 import { highlighted } from "../content/highlighted";
@@ -18,7 +18,7 @@ export default function CaseStudy() {
 
   return (
     <article>
-      <header className="border-b border-rule pt-32 pb-14 md:pt-40">
+      <header className="border-b border-rule pt-28 pb-12 md:pt-36">
         <Container>
           <Link viewTransition
             to="/work"
@@ -72,113 +72,102 @@ export default function CaseStudy() {
         </Container>
       </section>
 
-      <section className="border-b border-rule py-14 md:py-16">
-        <Container>
-          <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
-            <h2 className="label md:pt-1">The problem</h2>
-            <div>
-              <p className="max-w-2xl text-pretty leading-relaxed text-muted">{project.problem}</p>
-              <div className="mt-7 flex flex-wrap gap-1.5">
-                {project.stack.map((s) => (
-                  <Tag key={s}>{s}</Tag>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-b border-rule py-14 md:py-16">
-        <Container>
-          <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
-            <h2 className="label md:pt-1">Approach</h2>
-            <div>
-              <h3 className="max-w-2xl text-balance text-2xl leading-snug md:text-3xl">{project.deepDive.title}</h3>
-              <div className="mt-6 max-w-2xl space-y-4">
-                {project.deepDive.body.map((para) => (
-                  <p key={para.slice(0, 40)} className="text-pretty leading-relaxed text-muted">
-                    {para}
-                  </p>
-                ))}
-              </div>
-
-              {Figure && (
-                <div className="mt-8">
-                  {/* Fixed-height placeholder so the page does not jump when the figure arrives. */}
-                  <FigureBoundary>
-                    <Suspense fallback={<div className="h-80 border border-rule bg-card" aria-hidden />}>
-                      <Figure />
-                    </Suspense>
-                  </FigureBoundary>
-                </div>
-              )}
-
-              {project.deepDive.code && (
-                <div className="mt-8 max-w-2xl">
-                  <CodeBlock caption={project.deepDive.code.caption} source={project.deepDive.code.source} html={highlighted[project.slug]} />
-                </div>
-              )}
-
-              {project.table && (
-                <div className="mt-8 overflow-x-auto border border-rule">
-                  <table className="w-full border-collapse text-sm">
-                    <caption className="border-b border-rule bg-paper-2/60 px-4 py-2.5 text-left font-mono text-[11px] text-faint">
-                      {project.table.caption}
-                    </caption>
-                    <thead>
-                      <tr className="border-b border-rule bg-card">
-                        {project.table.headers.map((h) => (
-                          <th key={h} className="px-4 py-2.5 text-left font-medium whitespace-nowrap text-ink-soft">
-                            {h}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="bg-card font-mono text-[13px]">
-                      {project.table.rows.map((row, i) => (
-                        <tr key={i} className="border-b border-rule-soft last:border-0">
-                          {row.map((cell, j) => (
-                            <td
-                              key={j}
-                              className={`px-4 py-2.5 whitespace-nowrap ${
-                                row[1].includes("ordered-row-lock") ? "text-pine" : "text-muted"
-                              }`}
-                            >
-                              {cell}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-
-              <div className="mt-8 max-w-2xl border-l-2 border-pine bg-pine-soft/60 px-5 py-4">
-                <p className="label text-pine">How it is tested</p>
-                <p className="mt-2 text-pretty text-sm leading-relaxed text-ink-soft">{project.deepDive.proof}</p>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-b border-rule py-14 md:py-16">
-        <Container>
-          <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
-            <h2 className="label md:pt-1">Design decisions</h2>
-            <ol className="space-y-8">
-              {project.decisions.map((d, i) => (
-                <li key={d.title} className="border-t border-rule pt-5">
-                  <span className="font-mono text-[11px] text-faint">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 max-w-2xl text-pretty text-xl leading-snug">{d.title}</h3>
-                  <p className="mt-2.5 max-w-2xl text-pretty leading-relaxed text-muted">{d.body}</p>
-                </li>
+      <Section n="01" title="The problem">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+          <p className="text-pretty font-display text-xl leading-snug text-ink md:text-2xl lg:text-[1.75rem]">{project.problem}</p>
+          <div className="border-t border-rule pt-5 lg:border-t-0 lg:border-l lg:pt-1 lg:pl-8">
+            <p className="label">Built with</p>
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {project.stack.map((s) => (
+                <Tag key={s}>{s}</Tag>
               ))}
-            </ol>
+            </div>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Section>
+
+      <Section n="02" title="Approach">
+        <div className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <h3 className="text-balance text-3xl leading-tight md:text-4xl">{project.deepDive.title}</h3>
+          <div className="space-y-4">
+            {project.deepDive.body.map((para) => (
+              <p key={para.slice(0, 40)} className="text-pretty leading-relaxed text-ink-soft">
+                {para}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        {Figure && (
+          <div className="mt-12">
+            {/* Fixed-height placeholder so the page does not jump when the figure arrives. */}
+            <FigureBoundary>
+              <Suspense fallback={<div className="h-80 border border-rule bg-card" aria-hidden />}>
+                <Figure />
+              </Suspense>
+            </FigureBoundary>
+          </div>
+        )}
+
+        {project.table && (
+          <div className="mt-10 overflow-x-auto border border-rule">
+            <table className="w-full border-collapse text-sm">
+              <caption className="border-b border-rule bg-paper-2/60 px-4 py-2.5 text-left font-mono text-[11px] text-faint">
+                {project.table.caption}
+              </caption>
+              <thead>
+                <tr className="border-b border-rule bg-card">
+                  {project.table.headers.map((h) => (
+                    <th key={h} className="px-4 py-2.5 text-left font-medium whitespace-nowrap text-ink-soft">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="bg-card font-mono text-[13px]">
+                {project.table.rows.map((row, i) => (
+                  <tr key={i} className="border-b border-rule-soft last:border-0">
+                    {row.map((cell, j) => (
+                      <td
+                        key={j}
+                        className={`px-4 py-2.5 whitespace-nowrap ${
+                          row[1].includes("ordered-row-lock") ? "text-pine" : "text-muted"
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-[2fr_1fr] lg:items-start">
+          {project.deepDive.code && (
+            <div className="min-w-0">
+              <CodeBlock caption={project.deepDive.code.caption} source={project.deepDive.code.source} html={highlighted[project.slug]} />
+            </div>
+          )}
+          <aside className={`border-l-2 border-pine bg-pine-soft/60 px-5 py-4 ${project.deepDive.code ? "" : "lg:col-span-2"}`}>
+            <p className="label text-pine">How it is tested</p>
+            <p className="mt-2 max-w-3xl text-pretty text-sm leading-relaxed text-ink-soft">{project.deepDive.proof}</p>
+          </aside>
+        </div>
+      </Section>
+
+      <Section n="03" title="Design decisions">
+        <ol className="grid gap-x-12 gap-y-10 md:grid-cols-2">
+          {project.decisions.map((d, i) => (
+            <li key={d.title} className="border-t border-rule pt-5">
+              <span className="font-mono text-[11px] text-copper">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 text-pretty text-xl leading-snug">{d.title}</h3>
+              <p className="mt-2.5 text-pretty text-[15px] leading-relaxed text-ink-soft">{d.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
       <nav className="py-12" aria-label="Case study navigation">
         <Container>
@@ -196,5 +185,24 @@ export default function CaseStudy() {
         </Container>
       </nav>
     </article>
+  );
+}
+
+/** A case-study section: numbered label and rule above, content across the full width. */
+function Section({ n, title, children }: { n: string; title: string; children: ReactNode }) {
+  const id = useId();
+  return (
+    <section aria-labelledby={id} className="border-b border-rule py-14 md:py-20">
+      <Container>
+        <div className="flex items-center gap-4">
+          <h2 id={id} className="label shrink-0">
+            <span className="mr-3 text-copper" aria-hidden>{n}</span>
+            {title}
+          </h2>
+          <span className="h-px flex-1 bg-rule" aria-hidden />
+        </div>
+        <div className="mt-8 md:mt-10">{children}</div>
+      </Container>
+    </section>
   );
 }
