@@ -54,6 +54,7 @@ export default function Nav() {
             type="button"
             onClick={() => palette.setOpen(true)}
             aria-label="Open command palette"
+            data-palette-return
             className="flex items-center gap-1.5 border border-rule px-2 py-1 font-mono text-xs text-muted transition-colors hover:border-ink hover:text-ink"
           >
             <kbd className="font-mono">⌘K</kbd>
@@ -71,6 +72,7 @@ export default function Nav() {
           onClick={() => setOpenOn(open ? null : pathname)}
           className="font-mono text-xs tracking-wide text-muted uppercase md:hidden"
           aria-expanded={open}
+          data-palette-return
           aria-controls="mobile-nav"
         >
           {open ? "Close" : "Menu"}

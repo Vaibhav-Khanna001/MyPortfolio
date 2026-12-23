@@ -44,7 +44,14 @@ export default function CommandPalette() {
   const onClose = () => {
     setOpen(false);
     setQuery("");
-    returnTo.current?.focus();
+    // The opener can be gone (mobile Search unmounts with its menu) or never focused (Safari on click):
+    // fall back to the visible palette trigger so focus never drops to <body>.
+    const opener = returnTo.current;
+    const target =
+      opener?.isConnected && opener !== document.body
+        ? opener
+        : [...document.querySelectorAll<HTMLElement>("[data-palette-return]")].find((el) => el.checkVisibility());
+    target?.focus();
   };
 
   const go = (to: string) => {
