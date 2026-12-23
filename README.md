@@ -46,7 +46,7 @@ Static site. SPA rewrites are already configured:
 - **Netlify / Render** — `public/_redirects`.
 - **GitHub Pages** — needs `base: '/<repo>/'` in `vite.config.ts`, and `BrowserRouter` must become `HashRouter` in `src/App.tsx`.
 
-Replace `https://vaibhavkhanna.dev/` in the canonical link in `index.html` once a domain is live.
+Add `<link rel="canonical" href="https://<your-domain>/" />` to `index.html` once the real domain is live. There is deliberately none until then: a canonical pointing at a domain you do not own tells search engines the page lives elsewhere.
 
 ## Not included, deliberately
 
