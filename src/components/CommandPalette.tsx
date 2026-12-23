@@ -4,6 +4,7 @@ import { Command } from "cmdk";
 import { profile } from "../content/profile";
 import { flagshipProjects, secondaryProjects } from "../content/projects";
 import { usePalette } from "./usePalette";
+import { setTheme, useTheme } from "./theme";
 
 const pages = [
   { to: "/", label: "Home" },
@@ -21,6 +22,7 @@ const openTab = (href: string) => window.open(href, "_blank", "noopener,noreferr
 export default function CommandPalette() {
   const { open, setOpen } = usePalette();
   const navigate = useNavigate();
+  const theme = useTheme();
   const dialog = useRef<HTMLDialogElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
   const copyTimer = useRef<number | undefined>(undefined);
@@ -123,6 +125,16 @@ export default function CommandPalette() {
           </Command.Group>
 
           <Command.Group heading="Actions">
+            <Command.Item
+              value="action theme dark light ink paper mode"
+              onSelect={() => {
+                dialog.current?.close();
+                setTheme(theme === "ink" ? "paper" : "ink");
+              }}
+              className={itemClass}
+            >
+              {theme === "ink" ? "Switch to paper mode" : "Switch to ink mode"}
+            </Command.Item>
             <Command.Item value="action copy email" onSelect={copyEmail} className={itemClass}>
               {copied ? "Email copied" : "Copy email"}
             </Command.Item>

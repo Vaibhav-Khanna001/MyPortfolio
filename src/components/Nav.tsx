@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { profile } from "../content/profile";
 import { usePalette } from "./usePalette";
+import { Moon, Sun } from "lucide-react";
+import { setTheme, useTheme } from "./theme";
 
 const links = [
   { to: "/work", label: "Work" },
@@ -17,6 +19,7 @@ export default function Nav() {
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   const palette = usePalette();
+  const theme = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -36,7 +39,7 @@ export default function Nav() {
           Vaibhav Khanna
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 md:ml-auto md:flex">
           {links.map((l) => (
             <NavLink viewTransition
               key={l.to}
@@ -66,6 +69,16 @@ export default function Nav() {
             Résumé
           </a>
         </div>
+
+        <button
+          type="button"
+          aria-label="Ink mode"
+          aria-pressed={theme === "ink"}
+          onClick={() => setTheme(theme === "ink" ? "paper" : "ink")}
+          className="ml-auto mr-4 grid size-8 place-items-center border border-rule text-muted transition-colors hover:border-ink hover:text-ink md:order-last md:ml-6 md:mr-0"
+        >
+          {theme === "ink" ? <Sun className="size-3.5" aria-hidden /> : <Moon className="size-3.5" aria-hidden />}
+        </button>
 
         <button
           type="button"

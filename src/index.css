@@ -21,6 +21,24 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
+/* Ink mode: the same tokens, inverted. Set on <html> before first paint by the script in index.html. */
+[data-theme="ink"] {
+  color-scheme: dark;
+  --color-paper: #15120F;
+  --color-paper-2: #1E1A16;
+  --color-card: #1B1814;
+  --color-ink: #EFE8DD;
+  --color-ink-soft: #D6CDBF;
+  --color-muted: #ABA092;
+  --color-faint: #8A7F71;
+  --color-rule: #3A332C;
+  --color-rule-soft: #2A2520;
+  --color-pine: #74B99A;
+  --color-pine-soft: #1C2B24;
+  --color-copper: #E3925A;
+  --color-copper-soft: #3A2618;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
