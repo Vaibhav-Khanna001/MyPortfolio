@@ -50,11 +50,6 @@
 }
 
 @layer utilities {
-  /* Faint ruled paper, used behind the masthead only. */
-  .ruled {
-    background-image: linear-gradient(to bottom, var(--color-rule-soft) 1px, transparent 1px);
-    background-size: 100% 2rem;
-  }
   .label {
     font-family: var(--font-mono);
     font-size: 11px;
@@ -104,4 +99,46 @@
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* Hero terrain: contour lines from public/topography.svg (scripts/generate-topography.ts), used as a mask
+   so the same lines can be drawn in muted ink and, under the light, in copper. */
+@property --mx { syntax: "<length-percentage>"; inherits: true; initial-value: 72%; }
+@property --my { syntax: "<length-percentage>"; inherits: true; initial-value: 34%; }
+
+.terrain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: --mx 700ms cubic-bezier(0.22, 1, 0.36, 1), --my 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.terrain > div {
+  position: absolute;
+  inset: 0;
+}
+.terrain-lines,
+.terrain-glow {
+  -webkit-mask-image: url(/topography.svg), linear-gradient(to bottom, #000 45%, transparent 98%);
+  mask-image: url(/topography.svg), linear-gradient(to bottom, #000 45%, transparent 98%);
+  -webkit-mask-size: cover, 100% 100%;
+  mask-size: cover, 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.terrain-lines {
+  background: color-mix(in oklab, var(--color-faint) 34%, transparent);
+}
+.terrain-glow {
+  background: radial-gradient(circle 300px at var(--mx) var(--my), var(--color-copper), transparent 72%);
+}
+.terrain-wash {
+  background: radial-gradient(circle 520px at var(--mx) var(--my), color-mix(in oklab, var(--color-copper-soft) 85%, transparent), transparent 70%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .terrain { transition: none; }
 }

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import HeroTerrain from "../components/HeroTerrain";
 import { ArrowRight } from "lucide-react";
 import { Container, Block, Stats, Tag } from "../components/ui";
 import { profile, metrics } from "../content/profile";
@@ -11,11 +12,18 @@ export default function Home() {
 
   return (
     <>
-      <section className="ruled border-b border-rule pt-32 pb-16 md:pt-44 md:pb-20">
-        <Container className="rise">
+      <section className="relative isolate overflow-hidden border-b border-rule pt-32 pb-16 md:pt-44 md:pb-20">
+        <HeroTerrain />
+        <Container className="rise relative">
           <p className="label">{profile.role} · {profile.location}</p>
           <h1 className="mt-5 max-w-4xl text-balance text-5xl leading-[1.02] md:text-7xl">
-            {profile.headline}
+            {/* Hyphenated words stay whole: "Full-" / "Stack" across two lines reads as a mistake. */}
+            {profile.headline.split(" ").map((word, i) => (
+              <span key={i} className={word.includes("-") ? "whitespace-nowrap" : undefined}>
+                {i > 0 && " "}
+                {word}
+              </span>
+            ))}
           </h1>
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-muted">{profile.summary}</p>
 

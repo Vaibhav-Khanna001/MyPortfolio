@@ -2,7 +2,7 @@ export const profile = {
   name: "Vaibhav Khanna",
   role: "Software Development Engineer",
   headline:
-    "Backend and full-stack engineer working on commerce systems at scale.",
+    "Backend And Full-Stack Engineer Working On Commerce Systems At Scale.",
   summary:
     "I am an SDE Intern at TMRW, Aditya Birla Fashion & Retail, where I work across distributed Node.js services, MongoDB and Redis, and the React and Shopify storefronts they serve. Outside work I build systems where concurrency and data correctness are the hard part — a double-entry ledger, an appointment booking engine, an uptime monitor that scales horizontally on PostgreSQL alone.",
   location: "Bangalore, India",
