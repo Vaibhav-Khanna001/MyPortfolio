@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { profile } from "../content/profile";
+import { usePalette } from "./usePalette";
 
 const links = [
   { to: "/work", label: "Work" },
@@ -15,6 +16,7 @@ export default function Nav() {
   // The menu belongs to the page it was opened on, so navigating closes it without an effect.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
+  const palette = usePalette();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -48,6 +50,14 @@ export default function Nav() {
               {l.label}
             </NavLink>
           ))}
+          <button
+            type="button"
+            onClick={() => palette.setOpen(true)}
+            aria-label="Open command palette"
+            className="flex items-center gap-1.5 border border-rule px-2 py-1 font-mono text-xs text-muted transition-colors hover:border-ink hover:text-ink"
+          >
+            <kbd className="font-mono">⌘K</kbd>
+          </button>
           <a
             href={profile.links.resume}
             className="border border-ink px-3 py-1.5 text-sm text-ink transition-colors hover:bg-ink hover:text-paper"
@@ -77,6 +87,18 @@ export default function Nav() {
                 </NavLink>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenOn(null);
+                  palette.setOpen(true);
+                }}
+                className="text-base text-ink"
+              >
+                Search
+              </button>
+            </li>
             <li>
               <a href={profile.links.resume} className="text-base text-copper">
                 Résumé
