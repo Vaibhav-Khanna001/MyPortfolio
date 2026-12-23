@@ -18,7 +18,7 @@ export default function CaseStudy() {
     <article>
       <header className="border-b border-rule pt-32 pb-14 md:pt-40">
         <Container>
-          <Link
+          <Link viewTransition
             to="/work"
             className="label inline-flex items-center gap-2 transition-colors hover:text-copper"
           >
@@ -26,7 +26,9 @@ export default function CaseStudy() {
           </Link>
 
           <div className="mt-6 flex flex-wrap items-center gap-5">
-            <h1 className="text-5xl leading-none md:text-7xl">{project.name}</h1>
+            <h1 className="text-5xl leading-none md:text-7xl" style={{ viewTransitionName: `project-${project.slug}` }}>
+              {project.name}
+            </h1>
             <Status status={project.status} />
           </div>
           <p className="mt-3 text-lg text-copper">{project.tagline}</p>
@@ -177,10 +179,10 @@ export default function CaseStudy() {
       <nav className="py-12" aria-label="Case study navigation">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-5">
-            <Link to="/work" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink">
+            <Link viewTransition to="/work" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink">
               <ArrowLeft className="size-4" aria-hidden /> All work
             </Link>
-            <Link to={`/work/${next.slug}`} className="group text-right">
+            <Link viewTransition to={`/work/${next.slug}`} className="group text-right">
               <span className="label block">Next case study</span>
               <span className="mt-1 inline-flex items-center gap-2 font-display text-2xl text-ink transition-colors group-hover:text-copper">
                 {next.name} <ArrowRight className="size-5" aria-hidden />

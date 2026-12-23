@@ -20,7 +20,7 @@ export default function Home() {
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-muted">{profile.summary}</p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
+            <Link viewTransition
               to="/work"
               className="inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-pine"
             >
@@ -60,7 +60,7 @@ export default function Home() {
               <Tag key={s}>{s}</Tag>
             ))}
           </div>
-          <Link
+          <Link viewTransition
             to="/experience"
             className="inline-flex items-center gap-2 border-b border-ink pb-0.5 text-sm font-medium text-ink transition-colors hover:border-copper hover:text-copper"
           >
@@ -77,8 +77,10 @@ export default function Home() {
         <ul className="grid gap-px border border-rule bg-rule md:grid-cols-3">
           {selected.map((p) => (
             <li key={p.slug}>
-              <Link to={`/work/${p.slug}`} className="flex h-full flex-col bg-card p-6 transition-colors hover:bg-paper-2/50">
-                <h3 className="text-xl">{p.name}</h3>
+              <Link viewTransition to={`/work/${p.slug}`} className="flex h-full flex-col bg-card p-6 transition-colors hover:bg-paper-2/50">
+                <h3 className="text-xl" style={{ viewTransitionName: `project-${p.slug}` }}>
+                  {p.name}
+                </h3>
                 <p className="mt-1 text-xs text-copper">{p.tagline}</p>
                 <p className="mt-4 flex-1 text-pretty text-sm leading-relaxed text-muted">{p.thesis}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-ink">
@@ -89,7 +91,7 @@ export default function Home() {
           ))}
         </ul>
 
-        <Link
+        <Link viewTransition
           to="/work"
           className="mt-8 inline-flex items-center gap-2 border-b border-ink pb-0.5 text-sm font-medium text-ink transition-colors hover:border-copper hover:text-copper"
         >

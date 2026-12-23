@@ -75,3 +75,59 @@ test("ledgerly: unbalanced posting is refused, balanced is accepted", async ({ p
   await page.getByRole("button", { name: "Post transaction" }).click();
   await expect(page.getByRole("status")).toHaveText("Accepted");
 });
+
+test("list → case study → Back keeps both pages intact", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/work");
+  await page.getByRole("link", { name: "QueueZero", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "QueueZero" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Run" })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1, name: /Systems I built/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("direct load of a case study renders its figure", async ({ page }) => {
+  await page.goto("/work/ledgerly");
+  await expect(page.getByRole("radio", { name: "Throughput" })).toBeVisible();
+});
+
+test("case study title shares its transition name with the project card", async ({ page }) => {
+  await page.goto("/work/queuezero");
+  const h1 = page.getByRole("heading", { level: 1, name: "QueueZero" });
+  await expect(h1).toHaveCSS("view-transition-name", "project-queuezero");
+  await page.goto("/work");
+  const card = page.getByRole("heading", { level: 3, name: "QueueZero" });
+  await expect(card).toHaveCSS("view-transition-name", "project-queuezero");
+});
+
+test("no duplicate view-transition-name on any page", async ({ page }) => {
+  for (const route of ["/", "/work", "/work/queuezero"]) {
+    await page.goto(route);
+    await expect(page.locator("h1")).toBeVisible();
+    const names = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>("*")]
+        .map((el) => getComputedStyle(el).viewTransitionName)
+        .filter((n) => n && n !== "none"),
+    );
+    expect(new Set(names).size).toBe(names.length);
+  }
+});
+
+test("following a project link starts a view transition", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { vtCalls: number };
+    w.vtCalls = 0;
+    const original = document.startViewTransition?.bind(document);
+    if (original) {
+      document.startViewTransition = ((arg: Parameters<typeof original>[0]) => {
+        w.vtCalls++;
+        return original(arg);
+      }) as typeof document.startViewTransition;
+    }
+  });
+  await page.goto("/work");
+  await page.getByRole("link", { name: "QueueZero", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "QueueZero" })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { vtCalls: number }).vtCalls)).toBeGreaterThan(0);
+});

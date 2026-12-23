@@ -11,8 +11,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h3 className="text-2xl md:text-3xl">
-            <Link to={`/work/${project.slug}`} className="transition-colors hover:text-copper">
+          <h3 className="text-2xl md:text-3xl" style={{ viewTransitionName: `project-${project.slug}` }}>
+            <Link viewTransition to={`/work/${project.slug}`} className="transition-colors hover:text-copper">
               {project.name}
             </Link>
           </h3>
@@ -30,7 +30,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <Link
+          <Link viewTransition
             to={`/work/${project.slug}`}
             className="border-b border-ink pb-0.5 font-medium text-ink transition-colors hover:border-copper hover:text-copper"
           >

@@ -32,13 +32,13 @@ export default function Nav() {
       }`}
     >
       <nav className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-4" aria-label="Main">
-        <Link to="/" className="font-display text-lg tracking-tight text-ink">
+        <Link viewTransition to="/" className="font-display text-lg tracking-tight text-ink">
           Vaibhav Khanna
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
-            <NavLink
+            <NavLink viewTransition
               key={l.to}
               to={l.to}
               className={({ isActive }) =>
@@ -82,7 +82,7 @@ export default function Nav() {
           <ul className="flex flex-col gap-4">
             {links.map((l) => (
               <li key={l.to}>
-                <NavLink to={l.to} className="text-base text-ink">
+                <NavLink viewTransition to={l.to} className="text-base text-ink">
                   {l.label}
                 </NavLink>
               </li>

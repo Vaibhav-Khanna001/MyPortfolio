@@ -49,7 +49,7 @@ export default function CommandPalette() {
 
   const go = (to: string) => {
     dialog.current?.close();
-    navigate(to);
+    navigate(to, { viewTransition: true });
   };
 
   const external = (href: string) => {
