@@ -1,14 +1,17 @@
+import { Suspense } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ExternalLink, Lock } from "lucide-react";
 import { Container, Tag, CodeBlock, Status, Stats } from "../components/ui";
 import { Github } from "../components/BrandIcons";
 import { flagshipProjects } from "../content/projects";
+import { figures } from "../figures/registry";
 
 export default function CaseStudy() {
   const { slug } = useParams();
   const project = flagshipProjects.find((p) => p.slug === slug);
   if (!project) return <Navigate to="/work" replace />;
 
+  const Figure = figures[project.slug];
   const next = flagshipProjects[(flagshipProjects.findIndex((p) => p.slug === slug) + 1) % flagshipProjects.length];
 
   return (
@@ -94,6 +97,15 @@ export default function CaseStudy() {
                   </p>
                 ))}
               </div>
+
+              {Figure && (
+                <div className="mt-8">
+                  {/* Fixed-height placeholder so the page does not jump when the figure arrives. */}
+                  <Suspense fallback={<div className="h-80 border border-rule bg-card" aria-hidden />}>
+                    <Figure />
+                  </Suspense>
+                </div>
+              )}
 
               {project.deepDive.code && (
                 <div className="mt-8 max-w-2xl">
