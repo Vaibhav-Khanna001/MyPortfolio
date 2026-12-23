@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Container } from "./ui";
 import { profile } from "../content/profile";
 import { Github, Linkedin } from "./BrandIcons";
+import StatusLine from "../status/StatusLine";
 
 const YEAR = new Date().getFullYear();
 
@@ -76,7 +77,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5 font-mono text-[11px] text-faint">
           <span>© {YEAR} Vaibhav Khanna</span>
-          <span>React · TypeScript · Tailwind</span>
+          <StatusLine />
         </div>
       </Container>
     </footer>

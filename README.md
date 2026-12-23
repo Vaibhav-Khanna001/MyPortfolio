@@ -51,6 +51,12 @@ To add one: write the logic as a plain module with a unit test next to it (`*Mod
 
 Press **⌘K** (Ctrl K) anywhere for the command palette. It is loaded on first open.
 
+## Live status line
+
+The footer shows the live demos' status from [PulseBoard](https://pulseboard-kpt0.onrender.com/status)'s public feed (`VITE_STATUS_URL` in `.env.production`). Only monitors in PulseBoard's **Live demos** group are shown, and a status is never shown unless it was checked within the last hour. Otherwise the line reads "no recent check" or "status unavailable". The feed is fetched once per page load with a 20 s timeout, because PulseBoard's free tier sleeps.
+
+For the browser to read the feed, PulseBoard's `STATUS_ALLOWED_ORIGINS` (set on its Render API service) must include this site's origin. Until it does, the line honestly reads "status unavailable".
+
 ## Design
 
 Palette is **Ink & Copper** — warm bone paper (`--color-paper`), warm near-black ink, deep pine as primary and burnt copper as accent. Type is Newsreader for display, Inter for body, JetBrains Mono for labels and code. All tokens are defined in the `@theme` block at the top of `src/index.css`; changing the palette means editing that block only.
