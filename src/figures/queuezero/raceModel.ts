@@ -1,3 +1,4 @@
+import { mulberry32 } from "../random";
 /**
  * A timing model of two booking flows racing for one slot. Times are simulated milliseconds;
  * the view scales them to an animation.
@@ -21,17 +22,6 @@ const JITTER_MS = 30; // spread of arrival times
 const WRITE_MS = 15; // read-to-commit time of one booking
 const RECHECK_MS = 2; // a waiting request re-evaluating the WHERE clause after the lock frees
 
-/** mulberry32: small, fast, seedable PRNG, so a run is reproducible from its seed. */
-function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 export function simulateRace(mode: RaceMode, seed: number, count = 25): RaceResult {
   const rand = mulberry32(seed);

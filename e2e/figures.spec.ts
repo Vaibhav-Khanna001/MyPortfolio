@@ -1,16 +1,32 @@
 import { test, expect } from "@playwright/test";
 import { trackErrors } from "./helpers";
 
-test("case studies with a figure load it; others have none", async ({ page }) => {
+test("each case study loads its own figure", async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto("/work/queuezero");
-  await expect(page.locator('[data-figure="queuezero"]')).toBeAttached();
-  await page.goto("/work/ledgerly");
-  await expect(page.locator('[data-figure="ledgerly"]')).toBeAttached();
-  await page.goto("/work/pulseboard");
-  await expect(page.getByRole("heading", { level: 1, name: "PulseBoard" })).toBeVisible();
-  await expect(page.locator("[data-figure]")).toHaveCount(0);
+  for (const slug of ["queuezero", "ledgerly", "pulseboard"]) {
+    await page.goto(`/work/${slug}`);
+    await expect(page.locator(`[data-figure="${slug}"]`)).toBeAttached();
+  }
   expect(errors).toEqual([]);
+});
+
+test("pulseboard: SKIP LOCKED never double-checks; no locking does", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // jump to the end of each run
+  await page.goto("/work/pulseboard");
+  const status = page.locator('[data-figure="pulseboard"] [role="status"]');
+  await page.getByRole("button", { name: "Run one minute" }).click();
+  await expect(status).toContainText("Checked twice: 0");
+  await page.getByRole("radio", { name: "No locking" }).check();
+  await page.getByRole("button", { name: "Run one minute" }).click();
+  await expect(status).toContainText(/Checked twice: [1-9]\d*/);
+});
+
+test("pulseboard: a run animates tick by tick when motion is allowed", async ({ page }) => {
+  await page.goto("/work/pulseboard");
+  await page.getByRole("button", { name: "Run one minute" }).click();
+  const status = page.locator('[data-figure="pulseboard"] [role="status"]');
+  await expect(status).toContainText(/Tick [1-9]/);
+  await expect(status).toContainText("Tick 12 of 12", { timeout: 8000 });
 });
 
 const CONDITIONAL_RESULT = "1 booking created · 24 rejected with 409 Conflict";
