@@ -15,7 +15,7 @@ export default function Segmented<T extends string>({
   return (
     <fieldset>
       <legend className="label">{legend}</legend>
-      <div role="radiogroup" aria-label={legend} className="mt-2.5 flex flex-wrap gap-1.5">
+      <div className="mt-2.5 flex flex-wrap gap-1.5">
         {options.map((o) => (
           <label
             key={o.value}

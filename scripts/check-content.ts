@@ -32,6 +32,10 @@ for (const job of experience) {
   for (const w of job.work) {
     assert.ok(w.summary && w.detail && w.tech.length, `${job.company} / ${w.title}: incomplete work item`);
   }
+  // A job whose items carry layers is drawn as a layer diagram: every item in it needs them.
+  if (job.work.some((w) => w.layers)) {
+    for (const w of job.work) assert.ok(w.layers?.length, `${job.company} / ${w.title}: needs layers for the diagram`);
+  }
 }
 
 assert.match(profile.email, /^[^@\s]+@[^@\s]+\.[^@\s]+$/, "profile email must be valid");

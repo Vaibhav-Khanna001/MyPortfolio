@@ -1,6 +1,12 @@
+/** Generic system layers for the diagram on /experience: never internal service names. */
+export const LAYERS = ["Storefront & apps", "Services", "Cache & queue", "Database"] as const;
+export type Layer = (typeof LAYERS)[number];
+
 export type WorkItem = {
   title: string;
   area: "Backend" | "Database" | "Frontend" | "Mobile" | "Platform";
+  /** Layers the work touched, read off its tech and detail. Required for items shown on the layer diagram. */
+  layers?: Layer[];
   summary: string;
   detail: string;
   tech: string[];
@@ -31,6 +37,7 @@ export const experience: Experience[] = [
       {
         title: "Warehouse enable/disable, end to end across three services",
         area: "Backend",
+        layers: ["Services", "Cache & queue", "Database"],
         summary:
           "Taking a warehouse offline has to reach inventory, serviceability and the admin console without leaving any of them stale.",
         detail:
@@ -40,6 +47,7 @@ export const experience: Experience[] = [
       {
         title: "Shared Redis pub/sub module with publisher and subscriber split",
         area: "Platform",
+        layers: ["Services", "Cache & queue"],
         summary:
           "Two services had grown their own copies of the same Redis wiring, and neither recovered when the connection dropped.",
         detail:
@@ -49,6 +57,7 @@ export const experience: Experience[] = [
       {
         title: "Order and product API optimisation with MongoDB projections",
         area: "Database",
+        layers: ["Services", "Database"],
         summary:
           "Order and product endpoints were returning whole documents to callers that needed a handful of fields.",
         detail:
@@ -58,6 +67,7 @@ export const experience: Experience[] = [
       {
         title: "Batched, parallel fetch for the wishlist API",
         area: "Backend",
+        layers: ["Services", "Database"],
         summary: "Wishlist responses were assembled one product at a time.",
         detail:
           "I batched the product lookups and ran the batches in parallel, with null handling for products that have since been delisted so a single missing item cannot fail the whole response.",
@@ -66,6 +76,7 @@ export const experience: Experience[] = [
       {
         title: "Product filter API and listing page performance",
         area: "Frontend",
+        layers: ["Storefront & apps", "Services"],
         summary:
           "Every filter interaction on a listing page triggered a full round trip for a payload that was largely unchanged.",
         detail:
@@ -75,6 +86,7 @@ export const experience: Experience[] = [
       {
         title: "Customer-facing storefront features, built and shipped",
         area: "Frontend",
+        layers: ["Storefront & apps"],
         summary:
           "Discovery and conversion surfaces on the Veirdo and Wrogn storefronts.",
         detail:
@@ -84,6 +96,7 @@ export const experience: Experience[] = [
       {
         title: "A/B testing and variant bucketing on the storefront",
         area: "Frontend",
+        layers: ["Storefront & apps"],
         summary: "Experiments were visibly flickering between variants on first paint.",
         detail:
           "I set up bucketing so a visitor is assigned a variant before anything variant-dependent renders, and kept default UI hidden until the assignment resolves. That removed the flash of the control variant that was contaminating the experiment and looking broken to users.",
@@ -92,6 +105,7 @@ export const experience: Experience[] = [
       {
         title: "React Native app stability on Android and iOS",
         area: "Mobile",
+        layers: ["Storefront & apps"],
         summary: "A set of native crashes in the brand apps' WebView layer.",
         detail:
           "I traced and fixed crashes in the Android view hierarchy and WebView initialisation, and an iOS authorisation-block crash, guarded a user-agent call that could throw on some devices, and upgraded react-native-webview across two major versions. I also split back-button behaviour by platform — exit on Android, reset to home on iOS — to match what users expect on each.",
@@ -149,3 +163,6 @@ export const education = {
     "Cryptography",
   ],
 };
+
+/** Stable anchor for a work item, used by the layer diagram's pins. */
+export const workId = (title: string) => "work-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
