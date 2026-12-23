@@ -1,13 +1,20 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useMemo,
+  useState,
+  type ComponentType,
+} from "react";
+import {
+  Outlet,
+  RouterProvider,
+  createBrowserRouter,
+  useLocation,
+} from "react-router-dom";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import Work from "./pages/Work";
-import CaseStudy from "./pages/CaseStudy";
-import ExperiencePage from "./pages/ExperiencePage";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
 import { PaletteContext } from "./components/usePalette";
 
 // Loaded on first open only, so cmdk never weighs on the first page load.
@@ -23,7 +30,8 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+/** Shell shared by every route: nav, palette, footer around the routed page. */
+function Layout() {
   const [open, setOpenState] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const palette = useMemo(
@@ -50,28 +58,46 @@ export default function App() {
   }, []);
 
   return (
-    <BrowserRouter>
-      <PaletteContext.Provider value={palette}>
-        <ScrollToTop />
-        <Nav />
-        <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="/work/:slug" element={<CaseStudy />} />
-            <Route path="/experience" element={<ExperiencePage />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Home />} />
-          </Routes>
-        </main>
-        <Footer />
-        {loaded && (
-          <Suspense fallback={null}>
-            <CommandPalette />
-          </Suspense>
-        )}
-      </PaletteContext.Provider>
-    </BrowserRouter>
+    <PaletteContext.Provider value={palette}>
+      <ScrollToTop />
+      <Nav />
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
+      {loaded && (
+        <Suspense fallback={null}>
+          <CommandPalette />
+        </Suspense>
+      )}
+    </PaletteContext.Provider>
   );
+}
+
+// Home ships in the entry chunk; every other page loads when first visited.
+const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({
+  Component: (await load()).default,
+});
+
+// A data router, not <BrowserRouter>: only RouterProvider honours <Link viewTransition>.
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <Home /> },
+      { path: "/work", lazy: page(() => import("./pages/Work")) },
+      { path: "/work/:slug", lazy: page(() => import("./pages/CaseStudy")) },
+      {
+        path: "/experience",
+        lazy: page(() => import("./pages/ExperiencePage")),
+      },
+      { path: "/about", lazy: page(() => import("./pages/About")) },
+      { path: "/contact", lazy: page(() => import("./pages/Contact")) },
+      { path: "*", element: <Home /> },
+    ],
+  },
+]);
+
+export default function App() {
+  return <RouterProvider router={router} />;
 }
