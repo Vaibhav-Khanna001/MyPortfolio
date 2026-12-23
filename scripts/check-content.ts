@@ -4,6 +4,8 @@ import { flagshipProjects, secondaryProjects } from "../src/content/projects.ts"
 import { metrics, profile } from "../src/content/profile.ts";
 import { skills } from "../src/content/skills.ts";
 import { experience } from "../src/content/experience.ts";
+import { readFileSync } from "node:fs";
+import { OUT, render } from "./highlight-code.ts";
 
 const slugs = flagshipProjects.map((p) => p.slug);
 assert.equal(new Set(slugs).size, slugs.length, "flagship slugs must be unique");
@@ -42,11 +44,18 @@ assert.match(profile.email, /^[^@\s]+@[^@\s]+\.[^@\s]+$/, "profile email must be
 assert.ok(skills.every((g) => g.items.length && g.note), "every skill group needs items and a note");
 
 const workItems = experience.reduce((n, j) => n + j.work.length, 0);
-console.log(
-  `content ok — ${flagshipProjects.length} case studies, ${secondaryProjects.length} projects, ` +
-    `${workItems} work items, ${skills.length} skill groups`,
-);
 
 for (const m of metrics) {
   assert.ok(m.source.trim(), `metric "${m.label}" needs a source`);
 }
+
+assert.equal(
+  readFileSync(OUT, "utf8"),
+  await render(),
+  "src/content/highlighted.ts is stale: run node --experimental-strip-types scripts/highlight-code.ts",
+)
+
+console.log(
+  `content ok — ${flagshipProjects.length} case studies, ${secondaryProjects.length} projects, ` +
+    `${workItems} work items, ${skills.length} skill groups`,
+);

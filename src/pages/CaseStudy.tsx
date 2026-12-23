@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ExternalLink, Lock } from "lucide-react";
+import { highlighted } from "../content/highlighted";
 import { Container, Tag, CodeBlock, Status, Stats } from "../components/ui";
 import { Github } from "../components/BrandIcons";
 import { flagshipProjects } from "../content/projects";
@@ -114,7 +115,7 @@ export default function CaseStudy() {
 
               {project.deepDive.code && (
                 <div className="mt-8 max-w-2xl">
-                  <CodeBlock caption={project.deepDive.code.caption} source={project.deepDive.code.source} />
+                  <CodeBlock caption={project.deepDive.code.caption} source={project.deepDive.code.source} html={highlighted[project.slug]} />
                 </div>
               )}
 

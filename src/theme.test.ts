@@ -31,6 +31,9 @@ describe.each([
     expect(contrast(t[text], t.paper)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(t[text], t.card)).toBeGreaterThanOrEqual(4.5);
   });
+  it.each(["muted", "ink-soft"])("code caption %s meets AA on paper-2", (text) => {
+    expect(contrast(t[text], t["paper-2"])).toBeGreaterThanOrEqual(4.5);
+  });
   it("faint labels stay legible (AA large / UI, 3:1)", () => {
     expect(contrast(t.faint, t.paper)).toBeGreaterThanOrEqual(3);
   });

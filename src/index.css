@@ -215,3 +215,18 @@
     break-inside: avoid;
   }
 }
+
+/* Shiki css-variables theme mapped to palette tokens, so code follows paper and ink modes. */
+[data-code] {
+  --shiki-foreground: var(--color-ink);
+  --shiki-token-keyword: var(--color-pine);
+  --shiki-token-string-expression: var(--color-copper);
+  --shiki-token-string: var(--color-copper);
+  --shiki-token-constant: var(--color-copper);
+  --shiki-token-function: var(--color-ink-soft);
+  --shiki-token-comment: var(--color-muted);
+  --shiki-token-punctuation: var(--color-ink-soft);
+  --shiki-token-parameter: var(--color-ink);
+  --shiki-token-link: var(--color-pine);
+}
+[data-code] .line { display: inline; }

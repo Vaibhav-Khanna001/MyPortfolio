@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-5xl px-6 ${className}`}>{children}</div>;
@@ -80,15 +80,27 @@ export function Status({ status }: { status: string }) {
   );
 }
 
-export function CodeBlock({ caption, source }: { caption: string; source: string }) {
+export function CodeBlock({ caption, source, html }: { caption: string; source: string; html?: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard.writeText(source).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    }, () => {});
+  };
   return (
-    <figure className="overflow-hidden rounded-sm border border-rule bg-ink">
-      <figcaption className="border-b border-ink-soft px-4 py-2.5 font-mono text-[11px] tracking-wide text-faint">
-        {caption}
+    <figure data-code className="overflow-hidden rounded-sm border border-rule bg-card">
+      <figcaption className="flex items-center justify-between gap-4 border-b border-rule bg-paper-2 px-4 py-2 font-mono text-[11px] tracking-wide text-muted">
+        <span>{caption}</span>
+        <button type="button" onClick={copy} data-no-print className="rounded-sm px-2 py-1 text-ink-soft hover:bg-card hover:text-ink">
+          {copied ? "Copied" : "Copy"}
+        </button>
       </figcaption>
-      <pre className="overflow-x-auto p-4 text-[13px] leading-relaxed text-paper-2">
-        <code>{source}</code>
-      </pre>
+      {html ? (
+        <pre className="overflow-x-auto p-4 text-[13px] leading-relaxed text-ink"><code dangerouslySetInnerHTML={{ __html: html }} /></pre>
+      ) : (
+        <pre className="overflow-x-auto p-4 text-[13px] leading-relaxed text-ink"><code>{source}</code></pre>
+      )}
     </figure>
   );
 }
