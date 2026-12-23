@@ -6,8 +6,12 @@ A multi-page portfolio site. React 19 · TypeScript (strict) · Tailwind v4 · R
 npm install
 npm run dev      # http://localhost:5180
 npm run check    # type check + content integrity
+npm test         # unit tests (vitest): figure models, content invariants
+npm run test:e2e # browser tests (Playwright) against the dev server
 npm run build    # static output in dist/
 ```
+
+The browser tests run against `npm run dev` on purpose: React's StrictMode only double-mounts in development, which is where effect-cleanup bugs show up. Every page fails its test on any uncaught error or `console.error`. Stop your own dev server first, since Vite allows one per project.
 
 ## Pages
 
@@ -34,6 +38,19 @@ All copy is data, not JSX. Edit these files and the pages follow:
 
 `npm run check` fails on a duplicate or malformed slug, a stat row that is not four wide, a case study with fewer than three decisions, a table whose rows do not match its headers, a work item missing its summary, detail or tech, or a non-HTTPS external link. Those are the failures TypeScript cannot see.
 
+## Interactive figures
+
+Case studies can carry a figure, loaded only on that page:
+
+| Folder | Figure |
+|---|---|
+| `src/figures/queuezero/` | Booking race: 25 requests for one slot, check-then-write vs conditional `UPDATE` |
+| `src/figures/ledgerly/` | Benchmark explorer over the README's measured results, and a balanced-posting check |
+
+To add one: write the logic as a plain module with a unit test next to it (`*Model.ts` / `*.test.ts`), build the view as a default-exported component, then register it by slug in `src/figures/registry.ts`. The case study page picks it up and lazy-loads it. Figures show only numbers from `src/content/` or produced by their model, use the palette tokens, and skip straight to the final state under `prefers-reduced-motion`.
+
+Press **⌘K** (Ctrl K) anywhere for the command palette. It is loaded on first open.
+
 ## Design
 
 Palette is **Ink & Copper** — warm bone paper (`--color-paper`), warm near-black ink, deep pine as primary and burnt copper as accent. Type is Newsreader for display, Inter for body, JetBrains Mono for labels and code. All tokens are defined in the `@theme` block at the top of `src/index.css`; changing the palette means editing that block only.
@@ -44,7 +61,7 @@ Static site. SPA rewrites are already configured:
 
 - **Vercel** — `vercel.json`. Build `npm run build`, output `dist`.
 - **Netlify / Render** — `public/_redirects`.
-- **GitHub Pages** — needs `base: '/<repo>/'` in `vite.config.ts`, and `BrowserRouter` must become `HashRouter` in `src/App.tsx`.
+- **GitHub Pages** — needs `base: '/<repo>/'` in `vite.config.ts`, and `createBrowserRouter` must become `createHashRouter` in `src/App.tsx`.
 
 Add `<link rel="canonical" href="https://<your-domain>/" />` to `index.html` once the real domain is live. There is deliberately none until then: a canonical pointing at a domain you do not own tells search engines the page lives elsewhere.
 
