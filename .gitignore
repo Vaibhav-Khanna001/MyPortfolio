@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+*.local
+.vite
+
+# Test output
+test-results
+playwright-report
+
+# OS and editor
+.DS_Store
+.idea
+*.swp
+
+# Agent and AI-assistant files (kept local, never committed)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.superpowers/
+docs/superpowers/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.aider*
+.github/copilot-instructions.md
