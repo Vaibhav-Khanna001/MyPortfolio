@@ -30,6 +30,7 @@ export default function Nav() {
 
   return (
     <header
+      data-no-print
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled ? "border-b border-rule bg-paper/90 backdrop-blur-sm" : "border-b border-transparent"
       }`}

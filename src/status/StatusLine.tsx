@@ -33,7 +33,7 @@ export default function StatusLine() {
       : "bg-faint";
 
   return (
-    <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+    <p data-no-print className="flex flex-wrap items-center gap-x-2 gap-y-1">
       <span aria-hidden className={`size-1.5 rounded-full ${tone}`} />
       {lines.map((l) => (
         <span key={l}>{l}</span>
