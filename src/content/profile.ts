@@ -21,8 +21,29 @@ export const profile = {
 } as const;
 
 export const metrics = [
-  { value: "60%", label: "smaller filter payloads", detail: "Product listing pages, TMRW storefronts" },
-  { value: "3", label: "services, one feature", detail: "Warehouse state across inventory, serviceability and admin" },
-  { value: "1,451", label: "TPS, zero shed", detail: "Ledgerly ledger core, uniform contention" },
-  { value: "1920", label: "LeetCode rating", detail: "Knight · 500+ problems solved" },
+  {
+    value: "60%",
+    label: "smaller filter payloads",
+    detail: "Product listing pages, TMRW storefronts",
+    source: "Measured on the product-filter API at TMRW; internal, not publicly available.",
+  },
+  {
+    value: "3",
+    label: "services, one feature",
+    detail: "Warehouse state across inventory, serviceability and admin",
+    source: "The warehouse enable/disable work, described on the Experience page.",
+  },
+  {
+    value: "1,451",
+    label: "TPS, zero shed",
+    detail: "Ledgerly ledger core, uniform contention",
+    source:
+      "Ledgerly benchmark harness (./gradlew benchmark), ordered-row-lock strategy: 1,451 TPS under uniform contention across 40 accounts; 0 of 3,000 requests shed under 60% hot-row contention.",
+  },
+  {
+    value: "1920",
+    label: "LeetCode rating",
+    detail: "Knight · 500+ problems solved",
+    source: "LeetCode contest profile, maximum rating.",
+  },
 ] as const;

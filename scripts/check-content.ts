@@ -1,7 +1,7 @@
 /** Guards the failure that types can't catch: a bad slug or dead link silently falls back to Home. */
 import assert from "node:assert/strict";
 import { flagshipProjects, secondaryProjects } from "../src/content/projects.ts";
-import { profile } from "../src/content/profile.ts";
+import { metrics, profile } from "../src/content/profile.ts";
 import { skills } from "../src/content/skills.ts";
 import { experience } from "../src/content/experience.ts";
 
@@ -42,3 +42,7 @@ console.log(
   `content ok — ${flagshipProjects.length} case studies, ${secondaryProjects.length} projects, ` +
     `${workItems} work items, ${skills.length} skill groups`,
 );
+
+for (const m of metrics) {
+  assert.ok(m.source.trim(), `metric "${m.label}" needs a source`);
+}

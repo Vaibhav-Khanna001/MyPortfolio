@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-5xl px-6 ${className}`}>{children}</div>;
@@ -93,19 +93,60 @@ export function CodeBlock({ caption, source }: { caption: string; source: string
   );
 }
 
-export function Stats({ items, dark = false }: { items: readonly { value: string; label: string; detail?: string }[]; dark?: boolean }) {
-  return (
+type Stat = { value: string; label: string; detail?: string; source?: string };
+
+export function Stats({ items, dark = false }: { items: readonly Stat[]; dark?: boolean }) {
+  const id = useId();
+  const sources = items.filter((s) => s.source);
+  const grid = (
     <dl className={`grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-4`}>
       {items.map((s) => (
         <div key={s.label} className={dark ? "bg-ink p-5" : "bg-card p-5"}>
           <dt className="sr-only">{s.label}</dt>
           <dd>
-            <div className={`font-display text-3xl leading-none ${dark ? "text-paper" : "text-ink"}`}>{s.value}</div>
+            <div className={`font-display text-3xl leading-none ${dark ? "text-paper" : "text-ink"}`}>
+              {s.value}
+              {s.source && <SourceMark id={`${id}-src-${sources.indexOf(s)}`} n={sources.indexOf(s) + 1} stat={s} />}
+            </div>
             <div className={`mt-2 text-xs font-medium ${dark ? "text-paper-2" : "text-ink-soft"}`}>{s.label}</div>
             {s.detail && <div className="mt-1 text-[11px] leading-snug text-faint">{s.detail}</div>}
           </dd>
         </div>
       ))}
     </dl>
+  );
+  if (!sources.length) return grid;
+  return (
+    <div>
+      {grid}
+      {/* Always rendered: print and browsers without popover support still see every source. */}
+      <ol aria-label="Sources" className="mt-4 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-faint">
+        {sources.map((s) => (
+          <li key={s.label}>{s.source}</li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function SourceMark({ id, n, stat }: { id: string; n: number; stat: Stat }) {
+  return (
+    <>
+      <button
+        type="button"
+        popoverTarget={id}
+        aria-label={`Source for ${stat.label}`}
+        className="ml-1 align-super font-mono text-[11px] text-copper hover:underline"
+      >
+        {n}
+      </button>
+      <div
+        id={id}
+        popover="auto"
+        className="m-auto max-w-sm border border-rule bg-card p-4 font-sans text-sm leading-relaxed text-ink-soft shadow-lg backdrop:bg-transparent"
+      >
+        {stat.source}
+      </div>
+    </>
   );
 }

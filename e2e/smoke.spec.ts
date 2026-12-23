@@ -15,3 +15,13 @@ for (const route of routes) {
     expect(errors).toEqual([]);
   });
 }
+
+test("home metrics show their sources", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Source for smaller filter payloads" }).click();
+  await expect(page.locator("[popover]:popover-open")).toHaveText(
+    "Measured on the product-filter API at TMRW; internal, not publicly available.",
+  );
+  // The list under the grid keeps every source readable in print and in browsers without popovers.
+  await expect(page.getByRole("list", { name: "Sources" }).getByRole("listitem")).toHaveCount(4);
+});
