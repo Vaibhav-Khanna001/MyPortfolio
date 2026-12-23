@@ -1,10 +1,14 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { PageHeader, Container, Tag } from "../components/ui";
+import { evidenceFor } from "../content/evidence";
 import { skills, principles } from "../content/skills";
 import { publication, achievements } from "../content/extras";
 
 const depthTone = { Production: "pine", Working: "copper", Exploring: "default" } as const;
 
 export default function About() {
+  const [selected, setSelected] = useState<string | null>(null);
   return (
     <>
       <PageHeader
@@ -50,10 +54,47 @@ export default function About() {
                   <Tag tone={depthTone[g.depth]}>{g.depth}</Tag>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-1.5">
-                  {g.items.map((i) => (
-                    <Tag key={i}>{i}</Tag>
-                  ))}
+                  {g.items.map((i) =>
+                    evidenceFor(i).length ? (
+                      <button
+                        key={i}
+                        type="button"
+                        aria-pressed={selected === i}
+                        onClick={() => setSelected(selected === i ? null : i)}
+                        className={`inline-flex items-center gap-1 rounded-sm border px-2 py-[3px] font-mono text-[11px] transition-colors ${
+                          selected === i
+                            ? "border-ink bg-ink text-paper"
+                            : "border-copper/30 bg-copper-soft/60 text-ink-soft hover:border-copper hover:text-copper"
+                        }`}
+                      >
+                        {i}
+                        <span aria-hidden className={selected === i ? "text-paper/70" : "text-copper"}>
+                          {evidenceFor(i).length}
+                        </span>
+                      </button>
+                    ) : (
+                      <Tag key={i}>{i}</Tag>
+                    ),
+                  )}
                 </div>
+                {selected && g.items.includes(selected) && (
+                  <ul aria-label={`Where ${selected} was used`} className="mt-4 space-y-1.5 border-l-2 border-copper pl-3">
+                    {evidenceFor(selected).map((e) => (
+                      <li key={e.href + e.name} className="text-sm leading-snug">
+                        <span className="label mr-2">{e.context}</span>
+                        {e.href.startsWith("http") ? (
+                          <a href={e.href} target="_blank" rel="noreferrer" className="text-ink underline decoration-rule underline-offset-4 hover:decoration-copper">
+                            {e.name}
+                          </a>
+                        ) : (
+                          <Link viewTransition to={e.href} className="text-ink underline decoration-rule underline-offset-4 hover:decoration-copper">
+                            {e.name}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <p className="mt-4 border-t border-rule-soft pt-3 text-pretty text-xs leading-relaxed text-faint">
                   {g.note}
                 </p>

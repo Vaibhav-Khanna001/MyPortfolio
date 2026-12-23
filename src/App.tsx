@@ -23,11 +23,14 @@ const CommandPalette = lazy(() => import("./components/CommandPalette"));
 
 /** Multi-page site: every navigation must land at the top, not mid-page. */
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   // Block body on purpose: a concise arrow would return the call's value as React's cleanup.
+  // A hash link (e.g. /experience#work-…) lands on its target instead of the top.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 }
 
