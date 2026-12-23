@@ -33,6 +33,7 @@ export default function Footer() {
                   { to: "/experience", label: "Experience" },
                   { to: "/about", label: "About" },
                   { to: "/contact", label: "Contact" },
+                  { to: "/colophon", label: "Colophon" },
                 ].map((l) => (
                   <li key={l.to}>
                     <Link viewTransition to={l.to} className="text-muted transition-colors hover:text-ink">

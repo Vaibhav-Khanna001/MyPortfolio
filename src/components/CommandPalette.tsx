@@ -12,6 +12,7 @@ const pages = [
   { to: "/experience", label: "Experience" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
+  { to: "/colophon", label: "Colophon" },
 ];
 
 const itemClass =

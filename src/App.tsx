@@ -101,6 +101,7 @@ const router = createBrowserRouter([
           },
           { path: "/about", lazy: page(() => import("./pages/About")) },
           { path: "/contact", lazy: page(() => import("./pages/Contact")) },
+          { path: "/colophon", lazy: page(() => import("./pages/Colophon")) },
           { path: "*", element: <Home /> },
         ],
       },

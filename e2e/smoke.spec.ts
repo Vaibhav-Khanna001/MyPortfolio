@@ -3,7 +3,7 @@ import { trackErrors } from "./helpers";
 
 const routes = [
   "/", "/work", "/work/ledgerly", "/work/queuezero", "/work/pulseboard", "/work/lifeline",
-  "/experience", "/about", "/contact", "/no-such-page",
+  "/experience", "/about", "/contact", "/colophon", "/no-such-page",
 ];
 
 for (const route of routes) {

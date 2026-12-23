@@ -9,9 +9,10 @@ npm run check    # type check + content integrity
 npm test         # unit tests (vitest): figure models, content invariants
 npm run test:e2e # browser tests (Playwright) against the dev server
 npm run build    # static output in dist/
+                 # (build also fails if the Home script exceeds 120 KB gzip)
 ```
 
-The browser tests run against `npm run dev` on purpose: React's StrictMode only double-mounts in development, which is where effect-cleanup bugs show up. Every page fails its test on any uncaught error or `console.error`. Stop your own dev server first, since Vite allows one per project.
+The browser tests run against `npm run dev` on purpose: React's StrictMode only double-mounts in development, which is where effect-cleanup bugs show up. Every page fails its test on any uncaught error or `console.error`. They start their own server on port 5190 (bypassing Vite's one-server-per-project lock), so your `npm run dev` on 5180 can stay running.
 
 ## Pages
 
@@ -23,6 +24,7 @@ The browser tests run against `npm run dev` on purpose: React's StrictMode only 
 | `/experience` | TMRW and AlgoUniversity, itemised by what was built; education |
 | `/about` | Approach, skills graded by depth, publication, achievements |
 | `/contact` | Contact channels and résumé |
+| `/colophon` | How the site is built: stack, loading, figures, accessibility, testing |
 
 ## Where the content lives
 
@@ -60,6 +62,12 @@ For the browser to read the feed, PulseBoard's `STATUS_ALLOWED_ORIGINS` (set on 
 ## Design
 
 Palette is **Ink & Copper** — warm bone paper (`--color-paper`), warm near-black ink, deep pine as primary and burnt copper as accent. Type is Newsreader for display, Inter for body, JetBrains Mono for labels and code. All tokens are defined in the `@theme` block at the top of `src/index.css`; changing the palette means editing that block only.
+
+**Ink mode** is the same palette inverted: the `[data-theme="ink"]` block in `src/index.css` redefines the tokens. It follows the system setting until a visitor picks one in the nav or ⌘K; the choice is kept in `localStorage`, and an inline script in `index.html` applies it before first paint so there is no flash. `src/theme.test.ts` checks every text/background pair against WCAG AA in both modes.
+
+**Print** produces a black-on-white copy: navigation, figures' controls, the terrain and the preview panel are hidden, and external link addresses are written out after each link.
+
+**Code highlighting** happens at build time. `scripts/highlight-code.ts` runs Shiki over each case study's code and writes `src/content/highlighted.ts`; token colours are CSS variables mapped to the palette, so they follow ink mode. After changing a code sample, rerun `node --experimental-strip-types scripts/highlight-code.ts`; `npm run check` fails until you do.
 
 ## Deploying
 

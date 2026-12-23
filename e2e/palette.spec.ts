@@ -54,3 +54,11 @@ test("palette code is not in the initial bundle", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   expect(loaded.some((u) => u.includes("cmdk"))).toBe(false);
 });
+
+test("palette reaches the colophon", async ({ page }) => {
+  await ready(page);
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.getByPlaceholder(PLACEHOLDER).fill("colophon");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/colophon$/);
+});

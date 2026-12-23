@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run budget",
     "lint": "oxlint",
     "preview": "vite preview",
     "check": "tsc -b && node --experimental-strip-types scripts/check-content.ts",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "budget": "node --experimental-strip-types scripts/check-budget.ts"
   },
   "dependencies": {
     "cmdk": "^1.1.1",
