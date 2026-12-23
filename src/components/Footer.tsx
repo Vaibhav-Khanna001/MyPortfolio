@@ -3,6 +3,8 @@ import { Container } from "./ui";
 import { profile } from "../content/profile";
 import { Github, Linkedin } from "./BrandIcons";
 
+const YEAR = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="border-t border-rule bg-paper-2/50">
@@ -73,7 +75,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5 font-mono text-[11px] text-faint">
-          <span>© {new Date().getFullYear()} Vaibhav Khanna</span>
+          <span>© {YEAR} Vaibhav Khanna</span>
           <span>React · TypeScript · Tailwind</span>
         </div>
       </Container>
