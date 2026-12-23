@@ -1,0 +1,92 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { profile } from "../content/profile";
+
+const links = [
+  { to: "/work", label: "Work" },
+  { to: "/experience", label: "Experience" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
+];
+
+export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        scrolled ? "border-b border-rule bg-paper/90 backdrop-blur-sm" : "border-b border-transparent"
+      }`}
+    >
+      <nav className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-4" aria-label="Main">
+        <Link to="/" className="font-display text-lg tracking-tight text-ink">
+          Vaibhav Khanna
+        </Link>
+
+        <div className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              className={({ isActive }) =>
+                `text-sm transition-colors ${
+                  isActive ? "text-copper" : "text-muted hover:text-ink"
+                }`
+              }
+            >
+              {l.label}
+            </NavLink>
+          ))}
+          <a
+            href={profile.links.resume}
+            className="border border-ink px-3 py-1.5 text-sm text-ink transition-colors hover:bg-ink hover:text-paper"
+          >
+            Résumé
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="font-mono text-xs tracking-wide text-muted uppercase md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </nav>
+
+      {open && (
+        <div id="mobile-nav" className="border-t border-rule bg-paper px-6 py-5 md:hidden">
+          <ul className="flex flex-col gap-4">
+            {links.map((l) => (
+              <li key={l.to}>
+                <NavLink to={l.to} className="text-base text-ink">
+                  {l.label}
+                </NavLink>
+              </li>
+            ))}
+            <li>
+              <a href={profile.links.resume} className="text-base text-copper">
+                Résumé
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
+  );
+}
