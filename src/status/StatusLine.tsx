@@ -38,8 +38,8 @@ export default function StatusLine() {
           </li>
         ))}
       </ul>
-      <a href={STATUS_PAGE} target="_blank" rel="noreferrer" className="underline decoration-rule underline-offset-2 hover:text-ink">
-        via PulseBoard
+      <a href={STATUS_PAGE} target="_blank" rel="noreferrer" className="block w-fit ml-auto underline decoration-rule underline-offset-2 hover:text-ink">
+        Source - PulseBoard
       </a>
     </div>
   );

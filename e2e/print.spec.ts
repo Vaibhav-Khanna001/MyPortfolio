@@ -8,7 +8,7 @@ test("printing hides navigation, background art and the status line", async ({ p
   await page.goto("/");
   await expect(page.getByRole("banner")).toBeHidden();
   await expect(page.locator("[data-terrain]")).toBeHidden();
-  await expect(page.getByText("via PulseBoard")).toBeHidden();
+  await expect(page.getByText("Source - PulseBoard")).toBeHidden();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
