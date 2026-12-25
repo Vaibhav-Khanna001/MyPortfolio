@@ -13,7 +13,8 @@ export const profile = {
   links: {
     github: "https://github.com/Vaibhav-Khanna001",
     linkedin: "https://linkedin.com/in/thevaibhavkhanna",
-    resume: "/vaibhav-khanna-resume.pdf",
+    /** Version set in vite.config.ts. `?.` because scripts/check-content.ts loads this file without Vite. */
+    resume: `/vaibhav-khanna-resume.pdf?v=${import.meta.env?.VITE_RESUME_VERSION}`,
   },
   credentials: [
     { label: "TMRW · ABFRL", detail: "SDE Intern, commerce platform" },

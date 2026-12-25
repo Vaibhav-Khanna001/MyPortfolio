@@ -13,6 +13,9 @@ const load = () =>
 
 type State = { feed: unknown; at: Date };
 
+const tone = (line: string) =>
+  line.includes(" · operational") ? "bg-green-600" : line.includes(" · down") ? "bg-red-600" : line.includes(" · degraded") ? "bg-copper" : "bg-faint";
+
 export default function StatusLine() {
   const [state, setState] = useState<State>(() => ({ feed: URL ? "checking" : "unavailable", at: new Date() }));
 
@@ -25,22 +28,19 @@ export default function StatusLine() {
     };
   }, []);
 
-  const lines = statusLines(state.feed, state.at);
-  const tone = lines.some((l) => / · (down|degraded)/.test(l))
-    ? "bg-copper"
-    : lines.some((l) => l.includes(" · operational"))
-      ? "bg-pine"
-      : "bg-faint";
-
   return (
-    <p data-no-print className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span aria-hidden className={`size-1.5 rounded-full ${tone}`} />
-      {lines.map((l) => (
-        <span key={l}>{l}</span>
-      ))}
+    <div data-no-print className="space-y-1">
+      <ul className="space-y-1">
+        {statusLines(state.feed, state.at).map((l) => (
+          <li key={l} className="flex items-center gap-2">
+            <span aria-hidden className={`size-2 shrink-0 rounded-full ${tone(l)}`} />
+            {l}
+          </li>
+        ))}
+      </ul>
       <a href={STATUS_PAGE} target="_blank" rel="noreferrer" className="underline decoration-rule underline-offset-2 hover:text-ink">
         via PulseBoard
       </a>
-    </p>
+    </div>
   );
 }
