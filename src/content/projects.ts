@@ -328,24 +328,14 @@ export const secondaryProjects: SecondaryProject[] = [
     href: "https://github.com/Vaibhav-Khanna001/SDE-DashBoard",
   },
   {
-    name: "Credit Card Fraud Detection",
-    tagline: "99.8% precision on 0.17% positives",
+    name: "Fraud Detection",
+    tagline: "95% precision on real card fraud",
     description:
-      "An ML pipeline over 284k+ transactions where fraud is 0.17% of the data — the case where accuracy is a meaningless metric. Hyperparameter-tuned XGBoost reaching 99.8% precision and 98.2% recall, with SMOTE class balancing improving fraud detection by 65%.",
-    stack: ["Python", "XGBoost", "scikit-learn", "SMOTE"],
-    year: "2025",
+      "Compares four ways to handle rare fraud on 284,807 real card payments and 6.4 million simulated online ones. On the card test set, the final XGBoost model catches 80 of 98 frauds with 4 false alarms. I also found that the online data gives away the answer, and removed the columns responsible, which leaves a much harder problem: 31% recall.",
+    stack: ["Python", "XGBoost", "scikit-learn", "pandas"],
+    year: "2026",
     category: "Machine Learning",
-    href: "https://github.com/Vaibhav-Khanna001/Credit-Card-Payment-Fraud-Detection-Model",
-  },
-  {
-    name: "Online Fraud Detection",
-    tagline: "Supervised + unsupervised, two datasets",
-    description:
-      "Two independent models over separate datasets — one for credit card fraud, one for online payment fraud — combining supervised and unsupervised techniques to compare what each approach catches that the other misses.",
-    stack: ["Python", "scikit-learn", "Jupyter"],
-    year: "2025",
-    category: "Machine Learning",
-    href: "https://github.com/Vaibhav-Khanna001/Online-Fraud-Detection",
+    href: "https://github.com/Vaibhav-Khanna001/Fraud-Detection",
   },
   {
     name: "Parking Management System",

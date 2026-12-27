@@ -68,7 +68,7 @@ export default function Work() {
             {secondaryProjects.map((p) => {
               const Tagged = p.href ? "a" : "div";
               return (
-                <li key={p.name} className="contents">
+                <li key={p.name} className="contents sm:last:odd:*:col-span-2">
                   <Tagged
                     {...(p.href ? { href: p.href, target: "_blank", rel: "noreferrer" } : {})}
                     className="group flex flex-col bg-card p-6 transition-colors hover:bg-paper-2/50"
@@ -85,7 +85,7 @@ export default function Work() {
                         />
                       )}
                     </div>
-                    <p className="mt-4 flex-1 text-pretty text-sm leading-relaxed text-muted">{p.description}</p>
+                    <p className="mt-4 max-w-prose flex-1 text-pretty text-sm leading-relaxed text-muted">{p.description}</p>
                     <div className="mt-5 flex flex-wrap gap-1.5">
                       {p.stack.map((s) => (
                         <Tag key={s}>{s}</Tag>
