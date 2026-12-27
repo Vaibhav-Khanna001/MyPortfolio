@@ -256,7 +256,7 @@ CREATE UNIQUE INDEX appointments_one_live_per_slot
     decisions: [
       {
         title: "Widening radius waves instead of a broadcast",
-        body: "Alerts start at 3 km and widen to 8 km then 15 km only if nobody accepts in time, so the nearest eligible donors are asked first and the reach grows only as urgency demands.",
+        body: "Alerts start at 3 km and widen to 8 km then 15 km only if not enough donors accept in time, so the nearest eligible donors are asked first and the reach grows only while units are still needed.",
       },
       {
         title: "A unit is locked atomically on accept",
