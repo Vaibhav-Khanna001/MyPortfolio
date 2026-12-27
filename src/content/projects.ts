@@ -301,7 +301,7 @@ export const secondaryProjects: SecondaryProject[] = [
     name: "InductL",
     tagline: "Contract-enforcing compiler",
     description:
-      "A language for correctness-critical domains like fintech, where postconditions are part of the syntax. `ensure sender.balance >= 0` is statically checked against every code path, and the compiler halts with a Logic Violation on contradiction. Full pipeline in C++: Flex lexer, Bison parser, AST and a custom contract checker.",
+      "A small language where a function's promises are part of its syntax. Write “ensure balance >= 0”, and the compiler checks every path, loop and function call, and refuses to compile what it can't prove. Built in C++ with Flex and Bison, it generates C and is stress-tested with thousands of random programs.",
     stack: ["C++", "Flex", "Bison", "Static analysis"],
     year: "2026",
     category: "Systems",
