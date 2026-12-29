@@ -68,7 +68,7 @@ export const skills: SkillGroup[] = [
   {
     group: "AI-native engineering",
     depth: "Working",
-    items: ["Claude Code", "Cursor", "Claude API", "LLM tooling", "RAG", "Prompt engineering"],
+    items: ["Claude Code", "Cursor", "Gemini API", "LLM tooling", "RAG", "Prompt engineering"],
     note: "Used daily to scaffold and refactor, with review and edge-case tests written by hand before anything ships.",
   },
   {

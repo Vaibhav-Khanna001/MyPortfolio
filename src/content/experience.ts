@@ -143,8 +143,8 @@ export const experience: Experience[] = [
         area: "Database",
         summary: "Indexing for the hot queries and a CI/CD pipeline.",
         detail:
-          "MongoDB indexing cut API response time by 40%. Deployment runs on AWS EC2 through a Docker and GitHub Actions pipeline with unit tests on every push. I also integrated LLM-powered code analysis using the Claude API.",
-        tech: ["MongoDB", "AWS EC2", "GitHub Actions", "Claude API"],
+          "MongoDB indexing cut API response time by 40%. Deployment runs on AWS EC2 through a Docker and GitHub Actions pipeline with unit tests on every push.",
+        tech: ["MongoDB", "AWS EC2", "GitHub Actions"],
       },
     ],
   },
