@@ -123,11 +123,11 @@ export const experience: Experience[] = [
     stack: ["Node.js", "Express.js", "MongoDB", "Docker", "AWS EC2", "GitHub Actions"],
     work: [
       {
-        title: "Online judge backend for 100+ concurrent users",
+        title: "Online judge that handles 100 submissions at once",
         area: "Backend",
         summary: "A REST API for problems, submissions and verdicts.",
         detail:
-          "Node.js and Express with MongoDB, JWT and bcrypt authentication, and a React client. Designed so that judging capacity scales horizontally rather than by making one process bigger.",
+          "Node.js and Express with MongoDB, JWT and bcrypt authentication, and a React client. Designed so that judging capacity scales horizontally rather than by making one process bigger. In load tests it judged 100 simultaneous submissions without a failure, by queueing runs inside a 512 MB sandbox.",
         tech: ["Node.js", "Express.js", "MongoDB", "JWT"],
       },
       {
@@ -139,11 +139,11 @@ export const experience: Experience[] = [
         tech: ["Docker", "Node.js", "Linux"],
       },
       {
-        title: "40% faster responses, and an automated release path",
+        title: "75% faster problem pages, and an automated release path",
         area: "Database",
         summary: "Indexing for the hot queries and a CI/CD pipeline.",
         detail:
-          "MongoDB indexing cut API response time by 40%. Deployment runs on AWS EC2 through a Docker and GitHub Actions pipeline with unit tests on every push.",
+          "A MongoDB index cut problem-page response time by 75%, from 98 ms to 25 ms, in a load test with 20,000 test cases and 100 concurrent requests. Deployment runs on AWS EC2 through a Docker and GitHub Actions pipeline with unit tests on every push.",
         tech: ["MongoDB", "AWS EC2", "GitHub Actions"],
       },
     ],
