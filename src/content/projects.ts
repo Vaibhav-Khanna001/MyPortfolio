@@ -311,7 +311,7 @@ export const secondaryProjects: SecondaryProject[] = [
     name: "CodeSphere",
     tagline: "Online judge with sandboxed execution",
     description:
-      "Three services — React client, Express API and a code-execution microservice — behind one docker compose up. The API never runs user code itself; it posts to the compiler service, which executes C++, Python and Java in isolated containers and returns a verdict. Admin dashboard stores a reference solution per language so custom test cases get real expected output. Failed submissions can ask for an AI hint, written by Gemini without ever seeing the hidden tests or the reference solution.",
+      "Three services — React client, Express API and a code-execution microservice — behind one docker compose up. The API never runs user code itself; it posts to the compiler service, which runs C++, Python and Java in a locked-down Docker sandbox and returns a verdict. Admin dashboard stores a reference solution per language so custom test cases get real expected output. Failed submissions can ask for an AI hint, written by Gemini without ever seeing the hidden tests or the reference solution.",
     stack: ["React 19", "Express 5", "MongoDB", "Docker", "Nginx", "JWT", "Gemini API"],
     year: "2026",
     category: "Platform",

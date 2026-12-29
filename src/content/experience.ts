@@ -135,7 +135,7 @@ export const experience: Experience[] = [
         area: "Platform",
         summary: "C++, Java and Python submissions run with hard boundaries.",
         detail:
-          "Each submission executes in an isolated Docker container with enforced limits, so the API process never runs user code itself and a malicious or runaway submission cannot reach the rest of the system.",
+          "Each submission runs as its own temporary user inside a Docker sandbox, with time, memory, process and output limits. It can't read the service's secrets, see other submissions or leave anything running, and CI attacks the sandbox on every push to prove it.",
         tech: ["Docker", "Node.js", "Linux"],
       },
       {
