@@ -143,7 +143,7 @@ export const experience: Experience[] = [
         area: "Database",
         summary: "Indexing for the hot queries and a CI/CD pipeline.",
         detail:
-          "A MongoDB index cut problem-page response time by 75%, from 98 ms to 25 ms, in a load test with 20,000 test cases and 100 concurrent requests. Deployment runs on AWS EC2 through a Docker and GitHub Actions pipeline with unit tests on every push.",
+          "A MongoDB index cut problem-page response time by 75%, from 98 ms to 25 ms, in a load test with 20,000 test cases and 100 concurrent requests. Deployment ran on AWS EC2 through a Docker and GitHub Actions pipeline with unit tests on every push.",
         tech: ["MongoDB", "AWS EC2", "GitHub Actions"],
       },
     ],
